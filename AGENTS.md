@@ -14,7 +14,7 @@ Kubernetes. The pages moved here from shellenv on 2026-12-01.
 
 - The same style as shellenv (see its AGENTS.md): English, short sentences, talk to "you".
   Lines wrapped at about 100 characters.
-- Link the upstream docs instead of copying them. Each page ends with
+- Link the upstream docs instead of copying them. Each content page ends with
   "See ... for more, or ask your favorite AI tool."
 - Link shellenv pages with full URLs (`https://guettli.github.io/shellenv/...`) instead of
   explaining the basics again.
@@ -27,11 +27,12 @@ Kubernetes. The pages moved here from shellenv on 2026-12-01.
 
 ## Out of scope
 
-Do not add, and do not mention:
+Do not add:
 
 - Terraform as an example (serious-infra.md says: no Terraform)
 - an Ansible playbook example (Ansible is only for Linux machines you manage yourself)
-- a service mesh, shared network storage
+- a service mesh or shared network storage as a recommendation (they appear only as things the
+  goals reject)
 
 ## Decisions
 

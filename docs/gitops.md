@@ -11,8 +11,9 @@ what and why. No more changes via ssh, see
 [Flux](https://fluxcd.io/) or [Argo CD](https://argo-cd.readthedocs.io/) run in the
 Kubernetes cluster, watch the repository and apply every change. They *pull* from git.
 
-With Flux or Argo CD, CI only builds and checks. It does not run `kubectl apply`, and it has no
-credentials for the cluster. It may render YAML and commit it to the pull request branch, see
+With Flux or Argo CD, [CI](https://guettli.github.io/shellenv/ci-cd/#ci) only builds and
+checks. It does not run `kubectl apply`, and it has no credentials for the cluster. It may
+render YAML and commit it to the pull request branch, see
 [rendered manifests](serious-infra.md#the-goals).
 
 Protect `main`: nobody pushes to it directly, not even admins. Every change needs a pull request,
