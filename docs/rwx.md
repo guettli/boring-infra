@@ -31,11 +31,18 @@ Use it only for these applications, and plan to move them to S3.
 
 ## Avoid Ceph and Longhorn
 
-Do not use [Ceph](https://ceph.io/en/) or [Longhorn](https://longhorn.io/). Both are storage
-layers under all pods: every persistent volume lands on network storage. The stateful services
-in [Storage](storage.md) already copy their own data to local disks. A storage layer that copies
-it again is a second system to run, and a second place to fail. Piraeus is the one exception,
-limited to legacy workloads.
+Do not use [Ceph](https://ceph.io/en/) or [Longhorn](https://longhorn.io/). The reason is
+operational complexity:
+
+- **Ceph** is a large distributed system of its own: monitors, managers, OSDs, and metadata
+  servers for CephFS. Even with [Rook](https://rook.io/), you need someone who knows Ceph well.
+- **Longhorn** has two data engines. In its default polling mode, the V2 engine keeps its CPU
+  cores close to 100% busy, even when idle. *The V1 engine is slow. — Thomas, author of
+  boring-infra*
+
+Piraeus uses [DRBD](https://linbit.com/drbd/). DRBD is a mature kernel module, battle-tested
+for more than 20 years. Piraeus adds LINSTOR on top, but the data path is DRBD alone. Piraeus
+stays the one exception, limited to legacy workloads.
 
 See the [Kubernetes docs on access modes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)
 for more, or ask your favorite AI tool.
