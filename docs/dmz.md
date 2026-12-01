@@ -31,14 +31,15 @@ spec:
         - podSelector: {}  # only from pods in the same namespace
 ```
 
-Not in `kube-system`: DNS, the ingress controller and the metrics server live there, and every
-pod must reach them. Use the rule for the namespaces of your applications.
+Not in `kube-system`: DNS, the ingress controller and the metrics server live there. They must
+stay reachable from every namespace, from the internet and from the API server. Use the rule for
+the namespaces of your applications.
 
 ## An explicit exception
 
-The ingress controller runs in its own namespace, here `ingress`. k3s and RKE2 install Traefik in
-`kube-system`; then use that name. The ingress controller may reach the pods with the label
-`app: web`:
+The ingress controller runs in its own namespace, here `ingress`. k3s and RKE2 install their
+ingress controller in `kube-system`; there, write `kube-system` instead of `ingress` below. The
+ingress controller may reach the pods with the label `app: web`:
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -63,16 +64,19 @@ that adds an exception shows exactly who may talk to whom.
 ## Every namespace, in and out
 
 A pod that no policy selects accepts everything. So the rule belongs in the manifests of every
-application, in git. With Cilium, one `CiliumClusterwideNetworkPolicy` can do it for all
+application, in git. Forget it in one namespace, and that namespace is open. With Cilium, one `CiliumClusterwideNetworkPolicy` can do it for all
 namespaces at once.
 
 The rule controls incoming traffic. Outgoing traffic is still open: a pod can reach the internet
 and the servers outside the cluster. Add `Egress` to `policyTypes` to close that, too. Then you
-need exceptions for DNS (`kube-dns` in `kube-system`, port 53) and for every server outside.
+need exceptions for the pods in the same namespace, for DNS (the pods with the label
+`k8s-app: kube-dns` in `kube-system`, port 53 UDP and TCP), for the API server, and for every
+server outside the cluster.
 
-The network plugin enforces the policies. k3s does it out of the box, RKE2 with
-[Cilium](https://cilium.io/), too, see [Kubernetes](kubernetes.md). Without such a plugin,
-Kubernetes accepts the YAML and silently ignores it.
+The network plugin enforces the policies. k3s and RKE2 do this out of the box; with
+[Cilium](https://cilium.io/) you also get `CiliumClusterwideNetworkPolicy`, see
+[Kubernetes](kubernetes.md). Without such a plugin, Kubernetes accepts the YAML and silently
+ignores it.
 
 ## Read more
 
