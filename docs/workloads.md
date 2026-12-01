@@ -7,7 +7,8 @@ Everything runs in Kubernetes.
   runs it, managed by Kubernetes like a pod. Its disk comes from [Piraeus](piraeus.md).
 - **No service mesh.** A service mesh, like Istio, puts an extra proxy next to every pod for
   encryption and traffic control. You do not need it. Kubernetes networking with the network
-  plugin [Cilium](https://cilium.io/) is enough.
+  plugin [Cilium](https://cilium.io/) is enough, with the policies from
+  [Goodbye DMZ](dmz.md).
 
 See the [Cilium docs](https://docs.cilium.io/) and the
 [KubeVirt docs](https://kubevirt.io/user-guide/) for more, or ask your favorite AI tool.

@@ -22,7 +22,7 @@ lost when a node goes away.
   KubeVirt *live-migrates* the running VM to the other node that has a copy of its disk. This
   needs three things: the disk is a *ReadWriteMany* block volume (two nodes may open it at
   once), DRBD allows two primaries (`DrbdOptions/Net/allow-two-primaries: "yes"` in the
-  StorageClass), and the VM has `evictionStrategy: LiveMigrate`. The
+  StorageClass), and the VM has `evictionStrategy: LiveMigrate`. The older
   [Piraeus example for KubeVirt](https://github.com/piraeusdatastore/linstor-csi/blob/master/examples/kubevirt/README.md)
   shows the first two; add the local-access parameter above to its StorageClass.
 
