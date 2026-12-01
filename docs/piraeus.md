@@ -1,4 +1,4 @@
-# Piraeus: disks for VMs
+# Piraeus: storage for legacy workloads
 
 Cloud-native applications do not need Piraeus. They are stateless. Stateful services, like
 databases, copy their own data to other nodes, on local disks (see [Storage](storage.md)).

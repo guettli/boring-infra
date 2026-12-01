@@ -22,8 +22,8 @@ hang, on all nodes.
 An old application that really needs a shared directory gets one from [Piraeus](piraeus.md).
 Since Piraeus Operator 2.10, a PVC with `accessModes: [ReadWriteMany]` works. Piraeus exports
 the volume as an NFS share, and *DRBD Reactor*, a small program on the nodes, moves the NFS
-server to another node when its node goes away. It is slower than a normal volume, and it needs
-three or more nodes. See
+server to another node when its node goes away. It is slower than a normal volume, and it should
+run on three or more nodes (DRBD quorum). See
 [ReadWriteMany volume access](https://linbit.com/drbd-user-guide/linstor-guide-1_0-en/#s-kubernetes-readwritemany-volume-access)
 and the [release notes](https://github.com/piraeusdatastore/piraeus-operator/releases/tag/v2.10.0).
 Use it only for these applications, and plan to move them to S3.
