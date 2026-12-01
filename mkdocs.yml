@@ -16,6 +16,7 @@ nav:
   - Drain and reboot: drain.md
   - Storage: storage.md
   - Workloads: workloads.md
+  - Piraeus: piraeus.md
 
 theme:
   name: material

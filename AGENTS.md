@@ -46,6 +46,8 @@ Do not add:
   manifests" in `gitops.md`) hold Thomas's goals (disposable nodes, weekly reboots, no forced
   drain, stateless applications and no shared network storage, pre-rendered YAML for
   Flux/Argo, no service mesh, VMs only via KubeVirt). Do not soften them.
+- **Piraeus** (`piraeus.md`) is only for the disks of KubeVirt VMs (legacy workloads).
+  Cloud-native applications do not need it.
 
 ## Workflow
 
