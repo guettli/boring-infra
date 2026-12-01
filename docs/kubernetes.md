@@ -21,7 +21,8 @@ For a real cluster with several machines, use [RKE2](https://docs.rke2.io/) with
 `/etc/rancher/rke2/config.yaml`). RKE2 comes from the same people as k3s and works the same
 way, with a stronger focus on security.
 
-Docker and Podman are still fine to build images and to try something locally.
+Use k3s on your own machine, too (Linux or WSL). Then you can play with Kubernetes and test
+your changes before they reach production.
 
 ## The goal: Kubernetes all the way { #cluster-api }
 
