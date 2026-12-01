@@ -31,6 +31,7 @@ Do not add:
 
 - Terraform as an example (nodes.md says: no Terraform)
 - an Ansible playbook example (Ansible is only for Linux machines you manage yourself)
+- Ceph and Longhorn as a recommendation (rwx.md says: avoid them)
 - a service mesh or shared network storage as a recommendation (they appear only as things the
   goals reject)
 - the word "serious" for this site (Thomas renamed it: use "boring")
@@ -48,6 +49,8 @@ Do not add:
   Flux/Argo, no service mesh, VMs only via KubeVirt). Do not soften them.
 - **Piraeus** (`piraeus.md`) is only for the disks of KubeVirt VMs (legacy workloads).
   Cloud-native applications do not need it.
+- **RWX is dead** (`rwx.md`): cloud-native applications use object storage (S3), not a shared
+  file system. RWX only for legacy applications, via Piraeus.
 
 ## Workflow
 
