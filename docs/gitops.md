@@ -1,0 +1,95 @@
+# GitOps
+
+**GitOps** means: git decides what runs. A merged pull request is the only way a change
+reaches production.
+
+The desired state of your systems is in a git repository. Nobody changes production by hand,
+so git always tells the truth: what is merged is what runs, and the history shows who changed
+what and why. No more changes via ssh, see
+[look, don't touch](https://guettli.github.io/shellenv/ssh/#look-dont-touch).
+
+[Flux](https://fluxcd.io/) or [Argo CD](https://argo-cd.readthedocs.io/) run in the
+Kubernetes cluster, watch the repository and apply every change. They *pull* from git.
+
+With Flux or Argo CD, [CI](https://guettli.github.io/shellenv/ci-cd/#ci) only builds and
+checks. It does not run `kubectl apply`, and it has no credentials for the cluster. It may
+render YAML and commit it to the pull request branch, see
+[rendered manifests](serious-infra.md#the-goals).
+
+Protect `main`: nobody pushes to it directly, not even admins. Every change needs a pull request,
+and the pull request needs green CI and a review. On GitHub, a ruleset for `main` does this
+(**Settings**, **Rules**, **Rulesets**).
+
+See the [Flux docs](https://fluxcd.io/flux/) and the
+[Argo CD docs](https://argo-cd.readthedocs.io/) for more, or ask your favorite AI tool.
+
+## Secrets in git: sops and age { #sops }
+
+GitOps needs secrets, too: the database password for the playbook, the API key for an app.
+They cannot stay only in your [`.env`](https://guettli.github.io/shellenv/secrets/), because
+CI and Flux need them. So you commit them, but encrypted:
+
+- [sops](https://getsops.io/) encrypts the values in YAML, JSON or `.env` files. The keys stay
+  readable, so a diff still shows *which* secret changed.
+- [age](https://age-encryption.org/) is the key: a short, modern alternative to GPG.
+
+```bash
+mise use sops age        # install both for this project
+age-keygen               # prints a new key pair
+```
+
+The output has two parts. The **public key** (`age1...`) may be in git: everyone can encrypt
+with it. The **private key** (`AGE-SECRET-KEY-1...`) decrypts. Never commit it.
+
+1. Put the private key into the project's `.env`. If the project's `mise.toml` has
+   `_.file = ".env"` (see [Secrets in .env](https://guettli.github.io/shellenv/secrets/)), mise
+   sets the variable when you `cd` into the project, and sops finds it:
+
+    ```bash
+    SOPS_AGE_KEY=AGE-SECRET-KEY-1...
+    ```
+
+    `.env` **must** be in `.gitignore`. Check it with `git status --ignored`. Keep a copy of the
+    private key in your password manager: if you lose it, the secrets are lost too.
+
+    This key decrypts every secret in the repository. An AI agent that can read `.env` can
+    read the key, too. Do not give agents the production key.
+
+2. Commit a `.sops.yaml` with the public keys. It tells sops which files to encrypt for whom.
+   Give every person and CI their own key, separated by commas:
+
+    ```yaml
+    creation_rules:
+      - path_regex: secrets/.*\.yaml$
+        age: age1...alice,age1...bob,age1...ci
+    ```
+
+3. Create or change a secret file. sops opens it decrypted in your editor and saves it
+   encrypted:
+
+    ```bash
+    sops edit secrets/prod.yaml
+    sops decrypt secrets/prod.yaml   # show it decrypted
+    ```
+
+4. Commit `secrets/prod.yaml`. It is encrypted, so this is fine.
+
+When someone leaves, remove their public key from `.sops.yaml` and run
+`sops updatekeys secrets/prod.yaml`. They may still have old copies, so change the secrets
+themselves, too.
+
+CI gets its private key as a CI secret (on GitHub: Settings, Secrets and variables, Actions).
+The workflow must pass it on:
+
+```yaml
+    env:
+      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+```
+
+Flux can [decrypt sops files](https://fluxcd.io/flux/guides/mozilla-sops/) itself, with its own
+key stored in the cluster. Ansible reads them with the
+[community.sops](https://docs.ansible.com/projects/ansible/latest/collections/community/sops/)
+collection.
+
+See the [sops docs](https://getsops.io/docs/) for more, or ask your favorite AI tool.
+

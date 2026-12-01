@@ -1,0 +1,54 @@
+site_name: boring-infra
+site_description: Boring, Kubernetes based infrastructure. Docs.
+site_url: https://guettli.github.io/boring-infra/
+repo_url: https://github.com/guettli/boring-infra
+repo_name: guettli/boring-infra
+edit_uri: edit/main/docs/
+
+validation:
+  anchors: warn
+
+nav:
+  - Start: index.md
+  - GitOps: gitops.md
+  - Kubernetes: kubernetes.md
+  - Serious infrastructure: serious-infra.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  features:
+    - navigation.instant
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
