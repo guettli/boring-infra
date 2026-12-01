@@ -40,7 +40,9 @@ CI and Flux need them. So you commit them, but encrypted:
 
 - [sops](https://getsops.io/) encrypts the values in YAML files. The keys stay readable, so a
   diff still shows *which* secret changed.
-- [age](https://age-encryption.org/) is the key: a short, modern alternative to GPG.
+- [age](https://age-encryption.org/) does the encryption. Like GPG, it uses *public-key
+  encryption*: anyone can encrypt with a **public key**, only the matching **private key**
+  decrypts. age is simpler than GPG, and its keys are short.
 
 ```bash
 mise use sops age        # install both for this project
