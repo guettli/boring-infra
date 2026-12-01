@@ -13,14 +13,15 @@ Applications keep no data on a node. The services that do keep data copy it them
   have the data.
 
     These run well in Kubernetes. Most come with an *operator*: a program in the cluster that
-    runs the service for you. It creates the copies, replaces a lost one, and does upgrades.
+    runs the service for you. You describe the service in a YAML file, and the operator creates
+    the copies, replaces a lost one, and does upgrades. The others come with a Helm chart.
 
     - PostgreSQL with [CloudNativePG](https://cloudnative-pg.io/)
+    - MariaDB (Galera) with [mariadb-operator](https://github.com/mariadb-operator/mariadb-operator)
     - Kafka with [Strimzi](https://strimzi.io/)
-    - RabbitMQ with its
+    - RabbitMQ (quorum queues) with its
       [Cluster Operator](https://www.rabbitmq.com/kubernetes/operator/operator-overview)
-    - [NATS](https://docs.nats.io/nats-concepts/jetstream) with JetStream
-    - S3 object storage with [Garage](https://garagehq.deuxfleurs.fr/)
+    - NATS with JetStream, [Helm chart](https://docs.nats.io/running-a-nats-service/nats-kubernetes)
+    - S3 object storage with [Garage](https://garagehq.deuxfleurs.fr/), Helm chart
 
-See the [CloudNativePG docs](https://cloudnative-pg.io/documentation/) for more, or ask your
-favorite AI tool.
+See the docs of each project for more, or ask your favorite AI tool.
