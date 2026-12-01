@@ -64,8 +64,8 @@ that adds an exception shows exactly who may talk to whom.
 ## Every namespace, in and out
 
 A pod that no policy selects accepts everything. So the rule belongs in the manifests of every
-application, in git. Forget it in one namespace, and that namespace is open. With Cilium, one `CiliumClusterwideNetworkPolicy` can do it for all
-namespaces at once.
+application, in git. Forget it in one namespace, and that namespace is open. With Cilium, one
+`CiliumClusterwideNetworkPolicy` can do it for all namespaces at once.
 
 The rule controls incoming traffic. Outgoing traffic is still open: a pod can reach the internet
 and the servers outside the cluster. Add `Egress` to `policyTypes` to close that, too. Then you
