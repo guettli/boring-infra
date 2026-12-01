@@ -11,6 +11,8 @@ replaced, not repaired.
 These pages build on [shellenv](https://guettli.github.io/shellenv/): the command line, git,
 mise, prek and CI. Read those first.
 
+boring-infra covers:
+
 - **[GitOps](gitops.md):** git decides what runs. Flux or Argo CD roll out every merged
   change, and sops keeps the secrets in git encrypted.
 - **[Kubernetes](kubernetes.md):** even on a single machine, with k3s. RKE2 with Cilium for
