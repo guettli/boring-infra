@@ -38,8 +38,8 @@ GitOps needs secrets, too: the database password of an app, an API key, a TLS ke
 They cannot stay only in your [`.env`](https://guettli.github.io/shellenv/secrets/), because
 CI and Flux need them. So you commit them, but encrypted:
 
-- [sops](https://getsops.io/) encrypts the values in YAML files. The keys stay
-  readable, so a diff still shows *which* secret changed.
+- [sops](https://getsops.io/) encrypts the values in YAML files. The keys stay readable, so a
+  diff still shows *which* secret changed.
 - [age](https://age-encryption.org/) is the key: a short, modern alternative to GPG.
 
 ```bash
