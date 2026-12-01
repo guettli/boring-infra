@@ -3,6 +3,8 @@
 Servers are not pets. Nobody configures them, and nobody needs to remember them.
 
 - **No Ansible, no Terraform.** Nobody configures servers. There is nothing to configure.
+  Until Cluster API manages the nodes, Ansible is the stopgap for the Linux machines you still
+  manage yourself, see [Kubernetes](kubernetes.md#cluster-api).
 - **Not much fiddling at the
   [root level](https://guettli.github.io/shellenv/mise/#three-levels).** The operating system
   of a node is small and the same everywhere. You do not install packages on it, and you do

@@ -24,7 +24,7 @@ lost when a node goes away.
   once), DRBD allows two primaries (`DrbdOptions/Net/allow-two-primaries: "yes"` in the
   StorageClass), and the VM has `evictionStrategy: LiveMigrate`. The
   [Piraeus example for KubeVirt](https://github.com/piraeusdatastore/linstor-csi/blob/master/examples/kubevirt/README.md)
-  shows the first two; add the local-access parameter above to its StorageClass.
+  (an older one) shows the first two; add the local-access parameter above to its StorageClass.
 
 Use it only for these VMs, and for the shared directories of legacy applications (see
 [RWX is dead](rwx.md)). Everything else follows the rule: no shared network storage.

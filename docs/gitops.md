@@ -22,12 +22,13 @@ and the pull request needs green CI and a review. On GitHub, a ruleset for `main
 
 ## Rendered manifests: GitOps applies plain YAML { #rendered-manifests }
 
-Flux or Argo CD apply pre-rendered YAML files from git. They do not render Helm charts
-themselves. A Helm chart is a package of templates; *rendering* turns it into plain YAML. You
-render the charts in CI first, for example with
+Flux and Argo CD *can* render Helm charts in the cluster. Do not let them: they apply only
+plain, pre-rendered YAML from git. A Helm chart is a package of templates; *rendering* turns it
+into plain YAML. You render the charts in CI first, for example with
 [`helm template`](https://helm.sh/docs/helm/helm_template/), and commit the result: the
 [Rendered Manifests Pattern](https://akuity.io/blog/the-rendered-manifests-pattern). The
-pull request then shows exactly what changes in the cluster.
+pull request then shows exactly what changes in the cluster, and the cluster never sees a
+template.
 
 See the [Flux docs](https://fluxcd.io/flux/) and the
 [Argo CD docs](https://argo-cd.readthedocs.io/) for more, or ask your favorite AI tool.
@@ -36,10 +37,10 @@ See the [Flux docs](https://fluxcd.io/flux/) and the
 
 GitOps needs secrets, too: the database password of an app, an API key, a TLS key.
 They cannot stay only in your [`.env`](https://guettli.github.io/shellenv/secrets/), because
-CI and Flux need them. So you commit them, but encrypted:
+the cluster needs them. So you commit them, but encrypted:
 
-- [sops](https://getsops.io/) encrypts the values in YAML files. The keys stay readable, so a
-  diff still shows *which* secret changed.
+- [sops](https://getsops.io/) encrypts the values in YAML files. The YAML keys (the names) stay
+  readable, so a diff still shows *which* secret changed.
 - [age](https://age-encryption.org/) does the encryption. Like GPG, it uses *public-key
   encryption*: anyone can encrypt with a **public key**, only the matching **private key**
   decrypts. age is simpler than GPG, and its keys are short.
@@ -67,12 +68,12 @@ with it. The **private key** (`AGE-SECRET-KEY-1...`) decrypts. Never commit it.
     read the key, too. Do not give agents the production key.
 
 2. Commit a `.sops.yaml` with the public keys. It tells sops which files to encrypt for whom.
-   Give every person and CI their own key, separated by commas:
+   Give every person and the cluster their own key, separated by commas:
 
     ```yaml
     creation_rules:
       - path_regex: secrets/.*\.yaml$
-        age: age1...alice,age1...bob,age1...ci
+        age: age1...alice,age1...bob,age1...flux
     ```
 
 3. Create or change a secret file. sops opens it decrypted in your editor and saves it
@@ -89,16 +90,12 @@ When someone leaves, remove their public key from `.sops.yaml` and run
 `sops updatekeys secrets/prod.yaml`. They may still have old copies, so change the secrets
 themselves, too.
 
-CI gets its private key as a CI secret (on GitHub: Settings, Secrets and variables, Actions).
-The workflow must pass it on:
-
-```yaml
-    env:
-      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-```
+CI needs no key: the encrypted files pass through CI as they are. Only a CI job that really
+needs a secret (for example for a test database) gets a key, and then its own key, not the
+production key.
 
 Flux can [decrypt sops files](https://fluxcd.io/flux/guides/mozilla-sops/) itself, with its own
-key stored in the cluster.
+key stored in the cluster. Argo CD needs a plugin for sops.
 
 See the [sops docs](https://getsops.io/docs/) for more, or ask your favorite AI tool.
 

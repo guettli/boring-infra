@@ -7,6 +7,8 @@ edit_uri: edit/main/docs/
 
 validation:
   anchors: warn
+  nav:
+    omitted_files: warn
 
 nav:
   - Start: index.md
@@ -15,10 +17,10 @@ nav:
   - Dumb nodes: nodes.md
   - Drain and reboot: drain.md
   - Storage: storage.md
-  - RWX is dead: rwx.md
   - Workloads: workloads.md
-  - Goodbye DMZ: dmz.md
+  - RWX is dead: rwx.md
   - Piraeus: piraeus.md
+  - Goodbye DMZ: dmz.md
 
 theme:
   name: material

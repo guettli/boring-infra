@@ -22,6 +22,9 @@ Kubernetes. The pages moved here from shellenv on 2026-12-01.
 - Thomas's opinions are signed quotes, for example `*... — Thomas, author of boring-infra*`.
   Not "the best".
 - GitHub is the example host.
+- Page order (mkdocs.yml nav): Start, GitOps, Kubernetes, then the goals (Dumb nodes, Drain and
+  reboot, Storage, Workloads), then RWX is dead, Piraeus, Goodbye DMZ. Every page must be in
+  the nav (`validation.nav.omitted_files`).
 - Check with `NO_MKDOCS_2_WARNING=1 uvx --from mkdocs-material==9.8.2 mkdocs build --strict`
   (the version in `.github/workflows/pages.yml`).
 
@@ -42,7 +45,8 @@ Do not add:
   Cluster API in the long run. Ansible only for Linux machines you manage yourself.
 - **GitOps:** Flux or Argo CD pull from git. CI only builds and checks, and has no cluster
   credentials. Protect `main`: every change needs a pull request with green CI and a review.
-- **Secrets:** sops with an age key in `.env`, which must be in `.gitignore`.
+- **Secrets:** sops with an age key in `.env`, which must be in `.gitignore`. The cluster (Flux)
+  has its own key; CI has no production key.
 - **The goal pages** (`nodes.md`, `drain.md`, `storage.md`, `workloads.md`, and "Rendered
   manifests" in `gitops.md`) hold Thomas's goals (disposable nodes, weekly reboots, no forced
   drain, stateless applications and no shared network storage, pre-rendered YAML for

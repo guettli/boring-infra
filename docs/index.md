@@ -24,5 +24,4 @@ Each page is short and links to the upstream docs for the details.
 
 Every goal removes a kind of work that does not scale: a server that is special, a change
 nobody can repeat, an update that waits for a maintenance window. What is left is git, pull
-requests and [CI](https://guettli.github.io/shellenv/ci-cd/#ci). Broken things are replaced, not
-repaired.
+requests and [CI](https://guettli.github.io/shellenv/ci-cd/#ci).
