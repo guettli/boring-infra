@@ -34,12 +34,12 @@ See the [Flux docs](https://fluxcd.io/flux/) and the
 
 ## Secrets in git: sops and age { #sops }
 
-GitOps needs secrets, too: the database password for the playbook, the API key for an app.
+GitOps needs secrets, too: the database password of an app, an API key, a TLS key.
 They cannot stay only in your [`.env`](https://guettli.github.io/shellenv/secrets/), because
 CI and Flux need them. So you commit them, but encrypted:
 
-- [sops](https://getsops.io/) encrypts the values in YAML, JSON or `.env` files. The keys stay
-  readable, so a diff still shows *which* secret changed.
+- [sops](https://getsops.io/) encrypts the values in YAML files. The keys stay readable, so a
+  diff still shows *which* secret changed.
 - [age](https://age-encryption.org/) is the key: a short, modern alternative to GPG.
 
 ```bash
@@ -96,9 +96,7 @@ The workflow must pass it on:
 ```
 
 Flux can [decrypt sops files](https://fluxcd.io/flux/guides/mozilla-sops/) itself, with its own
-key stored in the cluster. Ansible reads them with the
-[community.sops](https://docs.ansible.com/projects/ansible/latest/collections/community/sops/)
-collection.
+key stored in the cluster.
 
 See the [sops docs](https://getsops.io/docs/) for more, or ask your favorite AI tool.
 
