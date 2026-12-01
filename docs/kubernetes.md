@@ -16,24 +16,6 @@ much better than Docker or Podman:
 For a single machine, use [k3s](https://k3s.io/): one small binary, a complete Kubernetes,
 ready for production. See the [k3s quick start](https://docs.k3s.io/quick-start).
 
-On your machine:
-
-1. `mise use -g kubectl` installs `kubectl`.
-2. Copy the kubeconfig from the server. Only root can read it, so copy it with `sudo` first:
-
-    ```bash
-    ssh -t server 'sudo install -m 600 -o "$USER" /etc/rancher/k3s/k3s.yaml ~/k3s.yaml'
-    mkdir -p ~/.kube
-    scp server:k3s.yaml ~/.kube/config    # overwrites an existing config
-    ssh server rm k3s.yaml
-    ```
-
-    In that file, change `127.0.0.1` to the server's name.
-3. Give the cluster a name: `kubectl config rename-context default prod`.
-
-Now `kubectl get nodes` talks to the server, and the
-[shellenv prompt](https://guettli.github.io/shellenv/prompt/) shows `☸ prod`.
-
 For a real cluster with several machines, use [RKE2](https://docs.rke2.io/) with
 [Cilium](https://cilium.io/) as the network plugin (`cni: cilium` in RKE2's
 `/etc/rancher/rke2/config.yaml`). RKE2 comes from the same people as k3s and works the same
