@@ -23,8 +23,8 @@ and the pull request needs green CI and a review. On GitHub, a ruleset for `main
 ## Rendered manifests: GitOps applies plain YAML { #rendered-manifests }
 
 Flux or Argo CD apply pre-rendered YAML files from git. They do not render Helm charts
-themselves. A Helm chart is a package of templates; *rendering* turns
-it into plain YAML. You render the charts in CI first, for example with
+themselves. A Helm chart is a package of templates; *rendering* turns it into plain YAML. You
+render the charts in CI first, for example with
 [`helm template`](https://helm.sh/docs/helm/helm_template/), and commit the result: the
 [Rendered Manifests Pattern](https://akuity.io/blog/the-rendered-manifests-pattern). The
 pull request then shows exactly what changes in the cluster.

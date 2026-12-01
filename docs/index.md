@@ -17,11 +17,11 @@ mise, prek and CI. Read those first.
   [storage](storage.md) without shared network disks, and [workloads](workloads.md) only in
   Kubernetes.
 
-## Why { #why }
+Each page is short and links to the upstream docs for the details.
+
+## Why
 
 Every goal removes a kind of work that does not scale: a server that is special, a change
 nobody can repeat, an update that waits for a maintenance window. What is left is git, pull
 requests and [CI](https://guettli.github.io/shellenv/ci-cd/#ci). Broken things are replaced, not
 repaired.
-
-Each page is short and links to the upstream docs for the details.

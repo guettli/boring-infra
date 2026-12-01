@@ -1,6 +1,6 @@
 # Workloads
 
-Everything runs in Kubernetes, and Kubernetes needs no extras for it.
+Everything runs in Kubernetes.
 
 - **There is no workload outside Kubernetes.** No service runs "just on that one server".
 - **No workload in VMs.** If a legacy workload really needs a VM, [KubeVirt](https://kubevirt.io/)
