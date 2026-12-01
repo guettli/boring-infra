@@ -13,7 +13,7 @@ Kubernetes does not need zones. It protects each application on its own:
 - **Everything else is allowed explicitly**, with a *NetworkPolicy* in git. For example: the
   ingress controller may reach the web pods.
 
-This is the idea behind *zero trust*: no connection is trusted just because it comes from
+This is a first step toward *zero trust*: no connection is trusted just because it comes from
 inside the network.
 
 ## The rule for every namespace
@@ -31,10 +31,14 @@ spec:
         - podSelector: {}  # only from pods in the same namespace
 ```
 
+Not in `kube-system`: DNS, the ingress controller and the metrics server live there, and every
+pod must reach them. Use the rule for the namespaces of your applications.
+
 ## An explicit exception
 
-The ingress controller runs in its own namespace, here `ingress`. It may reach the pods with the
-label `app: web`:
+The ingress controller runs in its own namespace, here `ingress`. k3s and RKE2 install Traefik in
+`kube-system`; then use that name. The ingress controller may reach the pods with the label
+`app: web`:
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -56,8 +60,19 @@ spec:
 Policies add up: a pod accepts a connection when at least one policy allows it. A pull request
 that adds an exception shows exactly who may talk to whom.
 
-The network plugin enforces the policies. [Cilium](https://cilium.io/) does, see
-[Kubernetes](kubernetes.md).
+## Every namespace, in and out
+
+A pod that no policy selects accepts everything. So the rule belongs in the manifests of every
+application, in git. With Cilium, one `CiliumClusterwideNetworkPolicy` can do it for all
+namespaces at once.
+
+The rule controls incoming traffic. Outgoing traffic is still open: a pod can reach the internet
+and the servers outside the cluster. Add `Egress` to `policyTypes` to close that, too. Then you
+need exceptions for DNS (`kube-dns` in `kube-system`, port 53) and for every server outside.
+
+The network plugin enforces the policies. k3s does it out of the box, RKE2 with
+[Cilium](https://cilium.io/), too, see [Kubernetes](kubernetes.md). Without such a plugin,
+Kubernetes accepts the YAML and silently ignores it.
 
 ## Read more
 
