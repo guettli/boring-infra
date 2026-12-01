@@ -10,7 +10,7 @@ Kubernetes does not need zones. It protects each application on its own:
   pods, services and secrets of one application.
 - **Pods see each other only inside their namespace.** Traffic from other namespaces is
   blocked.
-- **Everything else is allowed explicitly**, with a *NetworkPolicy* in git. For example: the
+- **Everything else must be allowed explicitly**, with a *NetworkPolicy* in git. For example: the
   *ingress controller* (the reverse proxy that takes HTTP from outside and forwards it to the
   pods) may reach the web pods.
 
