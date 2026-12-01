@@ -1,0 +1,53 @@
+# Notes for AI agents
+
+This file holds the decisions of Thomas (the author) that are not visible in the docs. They are
+decided: do not reopen them. Thomas sometimes changes his mind; then update this file in the
+same pull request.
+
+## Who it is for
+
+Datacenter ops colleagues who know only Windows. [shellenv](https://github.com/guettli/shellenv)
+gets them to the command line, git and CI. boring-infra is the next step: GitOps and
+Kubernetes. The pages moved here from shellenv on 2026-12-01.
+
+## Docs style
+
+- The same style as shellenv (see its AGENTS.md): English, short sentences, talk to "you".
+  Lines wrapped at about 100 characters.
+- Link the upstream docs instead of copying them. Each page ends with
+  "See ... for more, or ask your favorite AI tool."
+- Link shellenv pages with full URLs (`https://guettli.github.io/shellenv/...`) instead of
+  explaining the basics again.
+- Plain text must be true without shellenv. Say it when something is a shellenv feature.
+- Thomas's opinions are signed quotes, for example `*... — Thomas, author of boring-infra*`.
+  Not "the best".
+- GitHub is the example host.
+- Check with `NO_MKDOCS_2_WARNING=1 uvx --from mkdocs-material==9.8.2 mkdocs build --strict`
+  (the version in `.github/workflows/pages.yml`).
+
+## Out of scope
+
+Do not add, and do not mention:
+
+- Terraform as an example (serious-infra.md says: no Terraform)
+- an Ansible playbook example (Ansible is only for Linux machines you manage yourself)
+- a service mesh, shared network storage
+
+## Decisions
+
+- **The goal is Kubernetes:** k3s for a single machine, RKE2 with Cilium for real clusters,
+  Cluster API in the long run. Ansible only for Linux machines you manage yourself.
+- **GitOps:** Flux or Argo CD pull from git. CI only builds and checks, and has no cluster
+  credentials. Protect `main`: every change needs a pull request with green CI and a review.
+- **Secrets:** sops with an age key in `.env`, which must be in `.gitignore`.
+- **serious-infra.md** holds Thomas's goals (disposable nodes, weekly reboots, no forced
+  drain, stateless applications and no shared network storage, pre-rendered YAML for
+  Flux/Argo, no service mesh, VMs only via KubeVirt). Do not soften them.
+
+## Workflow
+
+1. Work on a branch. Before pushing, the strict mkdocs build passes. Then open a pull request.
+2. A subagent (or a second agent) reviews the diff before every merge. Fix what it finds.
+3. CI must be green. Check the exit code of `gh pr checks`; a pipe like
+   `gh pr checks N | cut ...` hides a failure.
+4. Squash-merge to main. Pages deploys from main.
