@@ -16,7 +16,7 @@ nav:
   - Drain and reboot: drain.md
   - Storage: storage.md
   - Workloads: workloads.md
-  - "Piraeus: disks for VMs": piraeus.md
+  - Piraeus: piraeus.md
 
 theme:
   name: material
