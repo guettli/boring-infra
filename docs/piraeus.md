@@ -15,14 +15,16 @@ lost when a node goes away.
 - **Managed by Kubernetes.** The VM asks for a disk with a *PersistentVolumeClaim* (PVC).
   LINSTOR creates the copies on the nodes and keeps track of them.
 - **Only local access.** Set `linstor.csi.linbit.com/allowRemoteVolumeAccess: "false"` in the
-  StorageClass. Then a VM runs only on a node that has a copy of its disk, and no disk is read
-  over the network.
+  StorageClass. Then a VM runs only on a node that has a copy of its disk. It never uses a copy
+  on another node over the network.
 - **When a node goes away**, KubeVirt starts the VM again on a node with a copy of its disk.
 - **Drain without downtime.** For the weekly reboot (see [Drain and reboot](drain.md)),
-  KubeVirt can *live-migrate* the running VM to another node. The disk must be a
-  *ReadWriteMany* block volume; the
+  KubeVirt *live-migrates* the running VM to the other node that has a copy of its disk. This
+  needs three things: the disk is a *ReadWriteMany* block volume (two nodes may open it at
+  once), DRBD allows two primaries (`DrbdOptions/Net/allow-two-primaries: "yes"` in the
+  StorageClass), and the VM has `evictionStrategy: LiveMigrate`. The
   [Piraeus example for KubeVirt](https://github.com/piraeusdatastore/linstor-csi/blob/master/examples/kubevirt/README.md)
-  sets this up.
+  shows the first two; add the local-access parameter above to its StorageClass.
 
 Use it only for these VMs. Everything else follows the rule: no shared network storage.
 
