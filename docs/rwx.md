@@ -21,7 +21,7 @@ Use it only for these applications, and plan to move them to S3.
 
 ## Avoid Ceph and Longhorn
 
-Do not use [Ceph](https://ceph.io/) or [Longhorn](https://longhorn.io/). Both make network
+Do not use [Ceph](https://ceph.io/en/) or [Longhorn](https://longhorn.io/). Both make network
 storage the normal case for every pod, and that is what these pages avoid.
 
 See the [Kubernetes docs on access modes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)
