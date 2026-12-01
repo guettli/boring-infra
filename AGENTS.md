@@ -19,6 +19,7 @@ Kubernetes. The pages moved here from shellenv on 2026-12-01.
 - Link shellenv pages with full URLs (`https://guettli.github.io/shellenv/...`) instead of
   explaining the basics again.
 - Plain text must be true without shellenv. Say it when something is a shellenv feature.
+- The start page says that these pages are Thomas's personal opinions (signed quote).
 - Thomas's opinions are signed quotes, for example `*... — Thomas, author of boring-infra*`.
   Not "the best".
 - GitHub is the example host.
