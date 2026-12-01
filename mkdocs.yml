@@ -12,7 +12,10 @@ nav:
   - Start: index.md
   - GitOps: gitops.md
   - Kubernetes: kubernetes.md
-  - Serious infrastructure: serious-infra.md
+  - Dumb nodes: nodes.md
+  - Drain and reboot: drain.md
+  - Storage: storage.md
+  - Workloads: workloads.md
 
 theme:
   name: material

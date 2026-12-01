@@ -13,7 +13,15 @@ mise, prek and CI. Read those first.
   change, and sops keeps the secrets in git encrypted.
 - **[Kubernetes](kubernetes.md):** even on a single machine, with k3s. RKE2 with Cilium for
   real clusters, Cluster API in the long run.
-- **[Serious infrastructure](serious-infra.md):** the goals. Dumb nodes, weekly reboots, no
-  shared network storage.
+- **The goals:** [dumb nodes](nodes.md), [drain and reboot](drain.md) any node at any time,
+  [storage](storage.md) without shared network disks, and [workloads](workloads.md) only in
+  Kubernetes.
+
+## Why { #why }
+
+Every goal removes a kind of work that does not scale: a server that is special, a change
+nobody can repeat, an update that waits for a maintenance window. What is left is git, pull
+requests and [CI](https://guettli.github.io/shellenv/ci-cd/#ci). Broken things are replaced, not
+repaired.
 
 Each page is short and links to the upstream docs for the details.

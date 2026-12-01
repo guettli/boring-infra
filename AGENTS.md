@@ -29,10 +29,11 @@ Kubernetes. The pages moved here from shellenv on 2026-12-01.
 
 Do not add:
 
-- Terraform as an example (serious-infra.md says: no Terraform)
+- Terraform as an example (nodes.md says: no Terraform)
 - an Ansible playbook example (Ansible is only for Linux machines you manage yourself)
 - a service mesh or shared network storage as a recommendation (they appear only as things the
   goals reject)
+- the word "serious" for this site (Thomas renamed it: use "boring")
 
 ## Decisions
 
@@ -41,7 +42,8 @@ Do not add:
 - **GitOps:** Flux or Argo CD pull from git. CI only builds and checks, and has no cluster
   credentials. Protect `main`: every change needs a pull request with green CI and a review.
 - **Secrets:** sops with an age key in `.env`, which must be in `.gitignore`.
-- **serious-infra.md** holds Thomas's goals (disposable nodes, weekly reboots, no forced
+- **The goal pages** (`nodes.md`, `drain.md`, `storage.md`, `workloads.md`, and "Rendered
+  manifests" in `gitops.md`) hold Thomas's goals (disposable nodes, weekly reboots, no forced
   drain, stateless applications and no shared network storage, pre-rendered YAML for
   Flux/Argo, no service mesh, VMs only via KubeVirt). Do not soften them.
 
