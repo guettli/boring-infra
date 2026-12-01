@@ -9,9 +9,18 @@ Applications keep no data on a node. The services that do keep data copy it them
   brokers (like Kafka).
 - **Stateful services use fast local storage.** Object storage, databases, key-value stores and
   message brokers keep their data on the local disks of their nodes. They replicate it on their
-  own: the service copies its data to other nodes, for example PostgreSQL with
-  [CloudNativePG](https://cloudnative-pg.io/). When a node goes away, the other copies still
+  own: the service copies its data to other nodes. When a node goes away, the other copies still
   have the data.
+
+    These run well in Kubernetes. Most come with an *operator*: a program in the cluster that
+    runs the service for you. It creates the copies, replaces a lost one, and does upgrades.
+
+    - PostgreSQL with [CloudNativePG](https://cloudnative-pg.io/)
+    - Kafka with [Strimzi](https://strimzi.io/)
+    - RabbitMQ with its
+      [Cluster Operator](https://www.rabbitmq.com/kubernetes/operator/operator-overview)
+    - [NATS](https://docs.nats.io/nats-concepts/jetstream) with JetStream
+    - S3 object storage with [Garage](https://garagehq.deuxfleurs.fr/)
 
 See the [CloudNativePG docs](https://cloudnative-pg.io/documentation/) for more, or ask your
 favorite AI tool.
