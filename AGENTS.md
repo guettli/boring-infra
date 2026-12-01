@@ -47,6 +47,9 @@ Do not add:
   manifests" in `gitops.md`) hold Thomas's goals (disposable nodes, weekly reboots, no forced
   drain, stateless applications and no shared network storage, pre-rendered YAML for
   Flux/Argo, no service mesh, VMs only via KubeVirt). Do not soften them.
+- **Goodbye DMZ** (`dmz.md`): no network zones. One namespace per application, pods see each
+  other only inside their namespace, everything else is allowed explicitly with a
+  NetworkPolicy in git.
 - **Piraeus** (`piraeus.md`) is only for legacy workloads: the disks of KubeVirt VMs and RWX
   shares for old applications (`rwx.md`). Cloud-native applications do not need it.
 - **RWX is dead** (`rwx.md`): cloud-native applications use object storage (S3), not a shared
