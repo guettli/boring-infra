@@ -7,7 +7,7 @@ same pull request.
 ## Who it is for
 
 Datacenter ops colleagues who know only Windows. [shellenv](https://github.com/guettli/shellenv)
-gets them to the command line, git and CI. boring-infra is the next step: GitOps and
+gets them to the command line, git and CI/CD. boring-infra is the next step: GitOps and
 Kubernetes. The pages moved here from shellenv on 2026-12-01.
 
 ## Docs style
