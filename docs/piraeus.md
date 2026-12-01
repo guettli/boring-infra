@@ -1,4 +1,4 @@
-# Piraeus: disks for VMs
+# Piraeus: storage for legacy workloads
 
 Cloud-native applications do not need Piraeus. They are stateless. Stateful services, like
 databases, copy their own data to other nodes, on local disks (see [Storage](storage.md)).
@@ -26,7 +26,8 @@ lost when a node goes away.
   [Piraeus example for KubeVirt](https://github.com/piraeusdatastore/linstor-csi/blob/master/examples/kubevirt/README.md)
   shows the first two; add the local-access parameter above to its StorageClass.
 
-Use it only for these VMs. Everything else follows the rule: no shared network storage.
+Use it only for these VMs, and for the shared directories of legacy applications (see
+[RWX is dead](rwx.md)). Everything else follows the rule: no shared network storage.
 
 See the [Piraeus docs](https://piraeus.io/docs/stable/) and the
 [KubeVirt docs](https://kubevirt.io/user-guide/) for more, or ask your favorite AI tool.

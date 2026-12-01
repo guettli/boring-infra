@@ -15,6 +15,7 @@ nav:
   - Dumb nodes: nodes.md
   - Drain and reboot: drain.md
   - Storage: storage.md
+  - RWX is dead: rwx.md
   - Workloads: workloads.md
   - Piraeus: piraeus.md
 
