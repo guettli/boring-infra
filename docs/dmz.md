@@ -73,10 +73,10 @@ need exceptions for the pods in the same namespace, for DNS (the pods with the l
 `k8s-app: kube-dns` in `kube-system`, port 53 UDP and TCP), for the API server, and for every
 server outside the cluster.
 
-The network plugin enforces the policies. k3s and RKE2 do this out of the box; with
-[Cilium](https://cilium.io/) you also get `CiliumClusterwideNetworkPolicy`, see
-[Kubernetes](kubernetes.md). Without such a plugin, Kubernetes accepts the YAML and silently
-ignores it.
+The network plugin enforces the policies. k3s and RKE2 do this out of the box. With
+[Cilium](https://cilium.io/), one `CiliumClusterwideNetworkPolicy` can set the rule for all
+namespaces at once, see
+[Cilium network policies](https://docs.cilium.io/en/stable/security/policy/). Without such a plugin, Kubernetes accepts the YAML and silently ignores it.
 
 ## Read more
 

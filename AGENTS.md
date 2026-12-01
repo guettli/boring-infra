@@ -45,8 +45,8 @@ Do not add:
   Cluster API in the long run. Ansible only for Linux machines you manage yourself.
 - **GitOps:** Flux or Argo CD pull from git. CI only builds and checks, and has no cluster
   credentials. Protect `main`: every change needs a pull request with green CI and a review.
-- **Secrets:** sops with an age key in `.env`, which must be in `.gitignore`. The cluster (Flux)
-  has its own key; CI has no production key.
+- **Secrets:** sops with an age key in `.env`, which must be in `.gitignore`. The cluster
+  (Flux, or Argo CD via a plugin) has its own key; CI has no production key.
 - **The goal pages** (`nodes.md`, `drain.md`, `storage.md`, `workloads.md`, and "Rendered
   manifests" in `gitops.md`) hold Thomas's goals (disposable nodes, weekly reboots, no forced
   drain, stateless applications and no shared network storage, pre-rendered YAML for

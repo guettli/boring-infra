@@ -95,7 +95,8 @@ needs a secret (for example for a test database) gets a key, and then its own ke
 production key.
 
 Flux can [decrypt sops files](https://fluxcd.io/flux/guides/mozilla-sops/) itself, with its own
-key stored in the cluster. Argo CD needs a plugin for sops.
+key stored in the cluster. Argo CD has no sops support of its own; it needs a plugin, see
+[Secret Management](https://argo-cd.readthedocs.io/en/stable/operator-manual/secret-management/).
 
 See the [sops docs](https://getsops.io/docs/) for more, or ask your favorite AI tool.
 
