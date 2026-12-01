@@ -53,7 +53,7 @@ Do not add:
   drain, stateless applications and no shared network storage, pre-rendered YAML for
   Flux/Argo, no service mesh, VMs only via KubeVirt). Do not soften them.
 - **Goodbye DMZ** (`dmz.md`): no network zones. One namespace per application, pods see each
-  other only inside their namespace, everything else is allowed explicitly with a
+  other only inside their namespace, everything else must be allowed explicitly with a
   NetworkPolicy in git.
 - **Piraeus** (`piraeus.md`) is only for legacy workloads: the disks of KubeVirt VMs and RWX
   shares for old applications (`rwx.md`). Cloud-native applications do not need it.
