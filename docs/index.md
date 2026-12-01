@@ -2,6 +2,8 @@
 
 **Boring, Kubernetes based infrastructure. Docs.**
 
+*These pages are my personal opinions. Take what helps you. — Thomas, author of boring-infra*
+
 Boring is the goal: infrastructure that does not need your attention. Nobody configures
 servers by hand. Git decides what runs, Kubernetes keeps it running, and a broken node is
 replaced, not repaired.

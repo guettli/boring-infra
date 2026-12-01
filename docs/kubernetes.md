@@ -2,8 +2,8 @@
 
 ## Even on a single machine { #single-machine }
 
-Do you run services in containers? Use Kubernetes, even if you have only one machine. It is
-much better than Docker or Podman:
+Do you run services in containers? Use Kubernetes, even if you have only one machine. Compared
+with Docker or Podman, you get:
 
 - **You describe the state, Kubernetes keeps it.** YAML files say what should run. That is
   exactly what [GitOps](gitops.md) needs: Flux or Argo CD apply them from the repository. The
