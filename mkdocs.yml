@@ -17,6 +17,7 @@ nav:
   - Storage: storage.md
   - RWX is dead: rwx.md
   - Workloads: workloads.md
+  - Goodbye DMZ: dmz.md
   - Piraeus: piraeus.md
 
 theme:

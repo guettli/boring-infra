@@ -15,7 +15,8 @@ mise, prek and CI. Read those first.
   real clusters, Cluster API in the long run.
 - **The goals:** [dumb nodes](nodes.md), [drain and reboot](drain.md) any node at any time,
   [storage](storage.md) without shared network disks, and [workloads](workloads.md) only in
-  Kubernetes.
+  Kubernetes. No [RWX](rwx.md), no [DMZ](dmz.md), and [Piraeus](piraeus.md) only for legacy
+  workloads.
 
 Each page is short and links to the upstream docs for the details.
 
