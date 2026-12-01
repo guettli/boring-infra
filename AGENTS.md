@@ -35,7 +35,8 @@ Do not add:
 
 - Terraform as an example (nodes.md says: no Terraform)
 - an Ansible playbook example (Ansible is only for Linux machines you manage yourself)
-- Ceph and Longhorn as a recommendation (rwx.md says: avoid them)
+- Ceph and Longhorn as a recommendation (rwx.md says: avoid them, because of operational
+  complexity; DRBD, used by Piraeus, is mature and battle-tested)
 - a service mesh or shared network storage as a recommendation (they appear only as things the
   goals reject)
 - the word "serious" for this site (Thomas renamed it: use "boring")
